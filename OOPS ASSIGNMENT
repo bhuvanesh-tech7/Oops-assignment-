@@ -1,0 +1,40 @@
+class Employee {
+    int id;
+    String name;
+    double salary;
+
+    Employee(int id, String name, double salary) {
+        this.id = id;
+        this.name = name;
+        this.salary = salary;
+    }
+
+    public boolean equals(Object obj) {
+        if (this == obj)
+            return true;
+        if (obj instanceof Employee) {
+            Employee emp = (Employee) obj;
+            return this.id == emp.id && this.name.equals(emp.name);
+        }
+        return false;
+    }
+
+    public void display() {
+        System.out.println("Employee ID: " + id + ", Name: " + name + ", Salary: " + salary);
+    }
+}
+
+public class TwoDimensional {
+    public static void main(String[] args) {
+        Employee e1 = new Employee(101, "Ajay", 50000);
+        Employee e2 = new Employee(101, "Ajay", 60000);
+        Employee e3 = new Employee(102, "Vijay", 55000);
+
+        e1.display();
+        e2.display();
+        e3.display();
+
+        System.out.println("\nComparing e1 and e2: " + e1.equals(e2));
+        System.out.println("Comparing e1 and e3: " + e1.equals(e3));
+    }
+}
